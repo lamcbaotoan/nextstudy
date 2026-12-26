@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextStudy — Nền tảng Kiểm tra, Đánh giá & Ôn tập</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Quicksand"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            azota: {
+              primary: '#004AAD',
+              secondary: '#1E40AF',
+              desk: '#2B3BA6',
+              navy: '#22307A',
+              canvas: '#F3F5F9',
+              green: '#22C55E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- KaTeX for Math formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <!-- QRCode.js -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    body { font-family: 'Quicksand', ui-sans-serif, system-ui, sans-serif; }
+    .katex-display { margin: 0.5rem 0; overflow-x: auto; }
+    .no-select { user-select: none; -webkit-user-select: none; }
+    .shadow-auth { box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04); }
+    .rail-item-active {
+      background: #F4F6FA;
+      color: #2B3BA6;
+      border-top-left-radius: 16px;
+      border-bottom-left-radius: 16px;
+      margin-left: 8px;
+    }
+    .dark .rail-item-active {
+      background: #0F172A;
+      color: #60A5FA;
+    }
+  </style>
+</head>
+<body class="bg-[#F3F5F9] text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen transition-colors">
+  <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+  <div id="app" class="min-h-screen flex flex-col"></div>
+
+  <!-- Modal Container -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
+    <div id="modal-content" class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6"></div>
+  </div>
+
+  <script src="/static/app.js?v=22"></script>
+</body>
+</html>

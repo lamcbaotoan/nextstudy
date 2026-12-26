@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: nextstudy
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: TOOLONTAPTHI_SECRET
+        generateValue: true
+      - key: CF_ACCOUNT_ID
+        value: c8b5e2d7379a785a0af711b1101472a9
+      - key: CF_D1_DATABASE_ID
+        value: 157c6d38-91f3-476a-853d-fc700a22cd75
+      - key: CF_API_TOKEN
+        sync: false
